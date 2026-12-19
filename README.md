@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36594232/README.md)
+
 # LibraryApp
 
 Практические работы №1–4.
