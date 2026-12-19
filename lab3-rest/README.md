@@ -47,6 +47,3 @@ curl -H "Accept: application/json" http://localhost:8080/api/authors
 curl -H "Accept: application/xml" http://localhost:8080/api/books/1
 curl -X POST -H "Content-Type: application/json" -d '{"name":"Иван Тургенев","country":"Россия"}' http://localhost:8080/api/authors
 ```
-
-Примечание: Chrome с версии 158 не выполняет XSLT, поэтому там будет виден обычный XML.
-XSL-страницы смотрела в другом браузере.
