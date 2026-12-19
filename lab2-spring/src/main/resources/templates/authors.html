@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Авторы</title></head>
+<body>
+    <p><a th:href="@{/}">Главная</a> | <a th:href="@{/books}">Книги</a></p>
+    <h1>Авторы</h1>
+
+    <table border="1" cellpadding="5">
+        <tr><th>ID</th><th>Имя</th><th>Страна</th><th></th></tr>
+        <tr th:each="a : ${authors}">
+            <td th:text="${a.id}"></td>
+            <td th:text="${a.name}"></td>
+            <td th:text="${a.country}"></td>
+            <td>
+                <a th:href="@{/authors(edit=${a.id})}">Изменить</a>
+                <form method="post" th:action="@{/authors/delete}" style="display:inline">
+                    <input type="hidden" name="id" th:value="${a.id}">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <h2 th:text="${author.id == null} ? 'Добавить автора' : 'Изменить автора'"></h2>
+    <form method="post" th:action="@{/authors/save}">
+        <input type="hidden" name="id" th:value="${author.id}">
+        Имя: <input type="text" name="name" th:value="${author.name}" required><br>
+        Страна: <input type="text" name="country" th:value="${author.country}"><br>
+        <button type="submit">Сохранить</button>
+    </form>
+</body>
+</html>

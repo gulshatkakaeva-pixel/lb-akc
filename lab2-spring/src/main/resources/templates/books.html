@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Книги</title></head>
+<body>
+    <p><a th:href="@{/}">Главная</a> | <a th:href="@{/authors}">Авторы</a></p>
+    <h1>Книги</h1>
+
+    <table border="1" cellpadding="5">
+        <tr><th>ID</th><th>Название</th><th>Год</th><th>Автор</th><th></th></tr>
+        <tr th:each="b : ${books}">
+            <td th:text="${b.id}"></td>
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.year}"></td>
+            <td th:text="${b.author.name}"></td>
+            <td>
+                <a th:href="@{/books(edit=${b.id})}">Изменить</a>
+                <form method="post" th:action="@{/books/delete}" style="display:inline">
+                    <input type="hidden" name="id" th:value="${b.id}">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <h2 th:text="${book.id == null} ? 'Добавить книгу' : 'Изменить книгу'"></h2>
+    <form method="post" th:action="@{/books/save}">
+        <input type="hidden" name="id" th:value="${book.id}">
+        Название: <input type="text" name="title" th:value="${book.title}" required><br>
+        Год: <input type="number" name="year" th:value="${book.year}" required><br>
+        Автор:
+        <select name="authorId">
+            <option th:each="a : ${authors}"
+                    th:value="${a.id}"
+                    th:text="${a.name}"
+                    th:selected="${book.author != null and book.author.id == a.id}"></option>
+        </select><br>
+        <button type="submit">Сохранить</button>
+    </form>
+</body>
+</html>
